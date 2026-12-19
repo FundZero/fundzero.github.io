@@ -139,9 +139,15 @@ function movements(card,w){
  const page=async before=>{
   const txs=await rpc("getSignaturesForAddress",[w.address,{limit:HISTORY,...(before&&{before})}]);
   for(const x of txs){const a=link("","https://solscan.io/tx/"+x.signature);a.append(el("b",x.signature.slice(0,8)+"..."+(x.err?" (failed)":"")),el("span",x.blockTime?new Date(x.blockTime*1000).toLocaleString(lang,{dateStyle:"medium",timeStyle:"short"}):""));list.append(a)}
+  amounts(txs,[...list.querySelectorAll("a")].slice(-txs.length));
   last=txs.at(-1)?.signature;more.hidden=txs.length<HISTORY;
   if(!list.children.length)list.append(el("p","No movements yet.","note"));
  };
+ // one transaction at a time, the public RPC limits bursts
+ const amounts=async(txs,rows)=>{for(const [i,x] of txs.entries()){if(x.err)continue;
+  try{const r=await rpc("getTransaction",[x.signature,{encoding:"jsonParsed",maxSupportedTransactionVersion:0}]);
+   const n=r.transaction.message.accountKeys.findIndex(k=>k.pubkey===w.address),d=(r.meta.postBalances[n]-r.meta.preBalances[n])/1e9;
+   if(d){const b=rows[i].querySelector("b");b.textContent=(d>0?"+":"")+Number(d.toFixed(6))+" SOL";b.style.color=d>0?"var(--g)":"#ff9b8a"}}catch(e){}}};
  more.onclick=()=>{more.disabled=true;page(last).catch(()=>note.textContent=t.nodata).finally(()=>more.disabled=false)};
  const load=async()=>{try{bal.textContent=t.bal+((await rpc("getBalance",[w.address])).value/1e9).toFixed(4)+" SOL";list.replaceChildren();await page();note.textContent=t.recent}
   catch(e){note.textContent=t.nodata}};
