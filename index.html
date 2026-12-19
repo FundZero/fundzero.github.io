@@ -9,7 +9,7 @@
 <meta property="og:description" content="Surgery on December 22: I want my wife by my side.">
 <meta property="og:url" content="https://fundzero.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://fundzero.github.io/media/es.jpg">
+<meta property="og:image" content="https://fundzero.github.io/media/en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:dark;--g:#34d683;--line:#232c3a}
@@ -49,7 +49,7 @@ a{color:#73e0a9}.box{border-top:1px solid var(--line);margin-top:18px;padding-to
 </head>
 <body>
 <main>
-<header><span class="logo">Fund<b>Zero</b></span><button class="ghost" id="lang"></button></header>
+<header><span class="logo">Fund<b>Zero</b></span></header>
 <section class="hero"><h1 id="h1"></h1><p class="sub" id="sub"></p></section>
 <div id="list"></div>
 <div class="steps" id="steps"></div>
@@ -65,7 +65,7 @@ const T={
  es:{other:"English",h1:["Ayuda directa.","0% de comisión."],steps:[["Lee la historia","Video, documentos y movimientos de la wallet, a la vista."],["Dona","Con Phantom en SOL, con tarjeta en GoFundMe, o comparte."],["O pide ayuda","Publica tu campaña por 0,0001 SOL. Sin crear cuenta."]],ad:"Publicidad. FundZero no la avala.",photo:"Foto (opcional)",uploading:"Enviando...",received:"Recibida. Aparecerá cuando se revise.",proof:"Ver enlace",fpay:"Firma de la transacción de pago (0,0001 SOL)",pay:"Pagar 0,0001 SOL con Phantom",paid:"Pagado. Ahora envía tu campaña.",manual:"Publicar cuesta 0,0001 SOL (filtro contra spam). Envíalos a esta dirección y pega arriba la firma de la transacción:",give:"Donar con Phantom",open:"Abrir en Phantom",sending:"Esperando a tu wallet...",sent:"Enviado. Ver transacción",fail:"No se envió: ",bal:"Saldo actual de la wallet: ",recent:"Últimos movimientos",nodata:"No se pudo leer la red ahora. Usa el enlace de movimientos.",ftitle:"Título",fstory:"Qué pasó, qué necesitas y para cuándo",fwallet:"Tu dirección pública de Solana",flink:"Enlace (prueba u otra recaudación)",use:"Usar mi dirección de Phantom",publish:"Enviar mi campaña",fnote:"Publicar cuesta 0,0001 SOL (no reembolsable) como filtro contra spam. Las campañas se revisan antes de aparecer y pagar no garantiza que se publiquen. No subas documentos privados. Nunca compartas tu frase semilla.",need:"Completa título, historia, dirección y pago de 0,0001 SOL.",create:"Crea tu campaña",days:n=>n>1?"Faltan "+n+" días":n===1?"Falta 1 día":"Es hoy",wa:"Compartir en WhatsApp",x:"Compartir en X",sub:"Recaudación cripto con 0% de comisión de plataforma. Tu donación va directo a la wallet de la persona.",copy:"Copiar dirección",copied:"Copiada",history:"Ver movimientos de la wallet",more:"Donar con tarjeta (GoFundMe)",soon:"La dirección cripto estará pronto.",rules:"Este sitio nunca guarda fondos y no puede devolverlos. Cada creador escribe su historia. La red cobra su comisión. Revisa la dirección antes de enviar."}
 };
 const EXPLORER={Solana:a=>"https://solscan.io/account/"+a,Ethereum:a=>"https://etherscan.io/address/"+a,Bitcoin:a=>"https://mempool.space/address/"+a};
-let lang=navigator.language.startsWith("es")?"es":"en",projects=[];
+let lang="en",projects=[];
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function link(text,url,cls){const a=el("a",text,cls);if(/^https:\/\//.test(url))a.href=url;a.target="_blank";a.rel="noopener";return a}
 const LISTING={fee:0.0001,to:"46VGyw8q2oEVCXzw3JJ5CwgVFvadf3XdhA6aSzYsQQzL"};
@@ -127,8 +127,10 @@ function form(){
    try{inputs.payment.value=draft.payment=await sendSol(LISTING.to,LISTING.fee);msg.textContent=t.paid}
    catch(e){msg.textContent=t.fail+e.message;pay.disabled=false}};f.append(pay)}
  else f.append(el("p",t.manual,"note"),el("code",LISTING.to));
- const file=el("input");file.type="file";file.accept="image/*";file.onchange=()=>draft.photo=file.files[0]||null;
- f.append(el("p",draft.photo?t.photo+": "+draft.photo.name:t.photo,"note"),file);
+ const file=el("input");file.type="file";file.accept="image/*";file.hidden=true;
+ const pick=el("button",draft.photo?draft.photo.name:"Choose a photo","ghost");pick.onclick=()=>file.click();
+ file.onchange=()=>{draft.photo=file.files[0]||null;pick.textContent=draft.photo?draft.photo.name:"Choose a photo"};
+ f.append(el("p",t.photo,"note"),pick,file);
  const s=el("button",t.publish);
  s.onclick=async()=>{if(!draft.title||!draft.story||!draft.wallet||!draft.payment){msg.textContent=t.need;return}
   s.disabled=true;msg.textContent=t.uploading;
@@ -139,7 +141,6 @@ function form(){
 function render(){
  form();
  const t=T[lang];document.documentElement.lang=lang;
- document.getElementById("lang").textContent=t.other;
  document.getElementById("sub").textContent=t.sub;
  document.getElementById("h1").replaceChildren(el("span",t.h1[0]+" "),el("br"),el("em",t.h1[1]));
  document.getElementById("steps").replaceChildren(...t.steps.map(([a,b],i)=>{const d=el("div");d.append(el("span",String(i+1)),el("br"),el("strong",a),el("p",b));return d}));
@@ -170,7 +171,6 @@ function render(){
   list.append(post);
  }
 }
-document.getElementById("lang").onclick=()=>{lang=lang==="es"?"en":"es";render()};
 fetch("projects.json").then(r=>r.json()).then(d=>{projects=d;render();
  return db("/rest/v1/campaigns?select=title,story,wallet,link,photo&order=created_at.desc").then(r=>r.json()).then(rows=>{
   projects=d.concat(rows.map(c=>({title:{en:c.title,es:c.title},story:{en:c.story,es:c.story},wallets:[{network:"Solana",asset:"SOL",address:c.wallet}],link:c.link||"",photo:c.photo,listed:true})));render()})});
