@@ -36,3 +36,6 @@ $$;
 revoke all on function public.board_stats() from public;
 grant execute on function public.board_stats() to anon;
 alter policy "only approved are visible" on public.campaigns using (approved and not rejected);
+
+-- listing is free
+alter table public.campaigns alter column payment drop not null;
