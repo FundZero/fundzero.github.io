@@ -28,24 +28,25 @@ async function holdingUsd(wallet: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   try {
-    const { campaign, wallet, signature } = await req.json();
+    const { campaign, wallet, signature, action = "flag" } = await req.json();
+    if (action !== "flag" && action !== "cheer") return reply(400, { message: "Unknown action" });
     if (!/^(founder|db:\d{1,9})$/.test(campaign)) return reply(400, { message: "Unknown campaign" });
     const pub = bs58.decode(wallet);
     const key = await crypto.subtle.importKey("raw", pub, { name: "Ed25519" }, false, ["verify"]);
-    const message = new TextEncoder().encode("FundZero spam flag\ncampaign: " + campaign);
+    const message = new TextEncoder().encode((action === "flag" ? "FundZero spam flag" : "FundZero support") + "\ncampaign: " + campaign);
     const sig = Uint8Array.from(atob(signature), (c) => c.charCodeAt(0));
     if (!(await crypto.subtle.verify("Ed25519", key, sig, message))) return reply(401, { message: "Bad signature" });
-    if ((await holdingUsd(wallet)) < MIN_USD) {
+    if (action === "flag" && (await holdingUsd(wallet)) < MIN_USD) {
       return reply(403, { message: "You need at least 1 USD of $SURGERY in this wallet to flag" });
     }
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const saved = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/flags", {
+    const saved = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/" + (action === "flag" ? "flags" : "cheers"), {
       method: "POST",
       headers: { apikey: service, Authorization: "Bearer " + service, "Content-Type": "application/json" },
       body: JSON.stringify({ campaign, wallet }),
     });
-    if (saved.status === 409) return reply(409, { message: "You already flagged this campaign" });
-    if (!saved.ok) throw new Error("Could not save the flag");
+    if (saved.status === 409) return reply(409, { message: "You already did this for this campaign" });
+    if (!saved.ok) throw new Error("Could not save it");
     return reply(200, { ok: true });
   } catch (e) {
     return reply(400, { message: (e as Error).message });

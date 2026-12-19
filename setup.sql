@@ -55,3 +55,37 @@ create function public.flag_counts() returns json language sql stable security d
 $$;
 revoke all on function public.flag_counts() from public;
 grant execute on function public.flag_counts() to anon;
+
+-- open publishing, community support and hiding
+alter table public.campaigns alter column approved set default true;
+alter policy "anyone can submit" on public.campaigns with check (approved and not rejected);
+
+create table public.cheers (
+  campaign text not null,
+  wallet text not null,
+  created_at timestamptz not null default now(),
+  primary key (campaign, wallet)
+);
+alter table public.cheers enable row level security;
+grant select, insert on public.cheers to service_role;
+create function public.cheer_counts() returns json language sql stable security definer set search_path = '' as $$
+  select coalesce(json_object_agg(campaign, n), '{}'::json)
+  from (select campaign, count(*) n from public.cheers group by campaign) c
+$$;
+revoke all on function public.cheer_counts() from public;
+grant execute on function public.cheer_counts() to anon;
+
+-- three community flags hide a campaign
+create function public.hidden_by_flags(campaign_id bigint) returns boolean language sql stable security definer set search_path = '' as $$
+  select count(*) >= 3 from public.flags where campaign = 'db:' || campaign_id
+$$;
+alter policy "only approved are visible" on public.campaigns
+  using (approved and not rejected and not public.hidden_by_flags(id));
+
+create or replace function public.board_stats() returns json language sql stable security definer set search_path = '' as $$
+  select json_build_object(
+    'published', count(*) filter (where approved and not rejected and not public.hidden_by_flags(id)),
+    'hidden',    count(*) filter (where not rejected and public.hidden_by_flags(id)),
+    'rejected',  count(*) filter (where rejected))
+  from public.campaigns
+$$;
