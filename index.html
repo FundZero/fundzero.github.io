@@ -22,6 +22,9 @@ button.ghost,a.ghost{background:transparent;color:#eef1f5;border:1px solid #3a44
  .bar{height:10px;background:#0e1116;border-radius:9px;overflow:hidden;margin:16px 0 6px}.bar i{display:block;height:100%;background:#2fbf71}
 .tag{display:inline-block;background:#3a2a10;color:#ffc966;border-radius:20px;padding:3px 12px;font-size:.85rem;font-weight:600;margin-bottom:10px}
 .cta{text-align:center;margin:28px 0}
+ input,textarea{width:100%;box-sizing:border-box;background:#0e1116;color:#eef1f5;border:1px solid #3a4453;border-radius:9px;padding:10px;font:inherit;margin-top:8px}
+input.amt{width:110px;margin-right:8px}
+a{color:#6fd8a2}.box{border-top:1px solid #252c37;margin-top:18px;padding-top:14px}
 code{display:block;background:#0e1116;border-radius:8px;padding:10px;margin-top:12px;word-break:break-all}
 </style>
 </head>
@@ -30,24 +33,66 @@ code{display:block;background:#0e1116;border-radius:8px;padding:10px;margin-top:
 <header><h1>FundZero</h1><button class="ghost" id="lang"></button></header>
 <p class="sub" id="sub"></p>
 <div id="list"></div>
-<div class="cta"><a class="btn ghost" id="create" target="_blank" rel="noopener" href="https://github.com/FundZero/fundzero.github.io/issues/new?template=campaign.yml"></a></div>
+<article id="form"></article>
 <p class="note" id="rules"></p>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.98.4/lib/index.iife.min.js" integrity="sha256-Cc2+qVGy7Q4RvL466x7p8DX5+1HtISrKZFR1roJojMM=" crossorigin="anonymous"></script>
 <script>
 const T={
- en:{other:"Español",create:"Start your own campaign",days:n=>n>1?n+" days left":n===1?"1 day left":"Today",wa:"Share on WhatsApp",x:"Share on X",sub:"Crypto fundraising with 0% platform fee. Your donation goes straight to the person's wallet.",copy:"Copy address",copied:"Copied",history:"See wallet history",more:"Donate by card (GoFundMe)",soon:"Crypto address coming soon.",rules:"This site never holds funds and cannot refund them. Stories are written by each creator. Network fees apply. Check the address before sending."},
- es:{other:"English",create:"Crea tu campaña",days:n=>n>1?"Faltan "+n+" días":n===1?"Falta 1 día":"Es hoy",wa:"Compartir en WhatsApp",x:"Compartir en X",sub:"Recaudación cripto con 0% de comisión de plataforma. Tu donación va directo a la wallet de la persona.",copy:"Copiar dirección",copied:"Copiada",history:"Ver movimientos de la wallet",more:"Donar con tarjeta (GoFundMe)",soon:"La dirección cripto estará pronto.",rules:"Este sitio nunca guarda fondos y no puede devolverlos. Cada creador escribe su historia. La red cobra su comisión. Revisa la dirección antes de enviar."}
+ en:{other:"Español",give:"Donate with Phantom",open:"Open in Phantom",sending:"Waiting for your wallet...",sent:"Sent. See transaction",fail:"Not sent: ",bal:"Current wallet balance: ",recent:"Latest movements",nodata:"Could not read the chain right now. Use the history link.",ftitle:"Title",fstory:"What happened, what you need and by when",fwallet:"Your public Solana address",flink:"Link (proof or other fundraiser)",use:"Use my Phantom address",publish:"Send my campaign",fnote:"Campaigns are reviewed before they appear. You need a free GitHub account and the request is public. Never share your seed phrase.",need:"Fill in title, story and address.",create:"Start your own campaign",days:n=>n>1?n+" days left":n===1?"1 day left":"Today",wa:"Share on WhatsApp",x:"Share on X",sub:"Crypto fundraising with 0% platform fee. Your donation goes straight to the person's wallet.",copy:"Copy address",copied:"Copied",history:"See wallet history",more:"Donate by card (GoFundMe)",soon:"Crypto address coming soon.",rules:"This site never holds funds and cannot refund them. Stories are written by each creator. Network fees apply. Check the address before sending."},
+ es:{other:"English",give:"Donar con Phantom",open:"Abrir en Phantom",sending:"Esperando a tu wallet...",sent:"Enviado. Ver transacción",fail:"No se envió: ",bal:"Saldo actual de la wallet: ",recent:"Últimos movimientos",nodata:"No se pudo leer la red ahora. Usa el enlace de movimientos.",ftitle:"Título",fstory:"Qué pasó, qué necesitas y para cuándo",fwallet:"Tu dirección pública de Solana",flink:"Enlace (prueba u otra recaudación)",use:"Usar mi dirección de Phantom",publish:"Enviar mi campaña",fnote:"Las campañas se revisan antes de aparecer. Necesitas una cuenta gratuita de GitHub y la solicitud es pública. Nunca compartas tu frase semilla.",need:"Completa título, historia y dirección.",create:"Crea tu campaña",days:n=>n>1?"Faltan "+n+" días":n===1?"Falta 1 día":"Es hoy",wa:"Compartir en WhatsApp",x:"Compartir en X",sub:"Recaudación cripto con 0% de comisión de plataforma. Tu donación va directo a la wallet de la persona.",copy:"Copiar dirección",copied:"Copiada",history:"Ver movimientos de la wallet",more:"Donar con tarjeta (GoFundMe)",soon:"La dirección cripto estará pronto.",rules:"Este sitio nunca guarda fondos y no puede devolverlos. Cada creador escribe su historia. La red cobra su comisión. Revisa la dirección antes de enviar."}
 };
 const EXPLORER={Solana:a=>"https://solscan.io/account/"+a,Ethereum:a=>"https://etherscan.io/address/"+a,Bitcoin:a=>"https://mempool.space/address/"+a};
 let lang=navigator.language.startsWith("es")?"es":"en",projects=[];
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function link(text,url,cls){const a=el("a",text,cls);if(/^https:\/\//.test(url))a.href=url;a.target="_blank";a.rel="noopener";return a}
+const RPC="https://solana-rpc.publicnode.com";
+const phantom=()=>window.phantom?.solana||(window.solana?.isPhantom?window.solana:null);
+async function rpc(method,params){const r=await fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result}
+function donate(card,w){
+ const t=T[lang],box=el("div","","box"),out=el("p","","note");
+ if(!phantom()){box.append(link(t.open,"https://phantom.app/ul/browse/"+encodeURIComponent(location.href)+"?ref="+encodeURIComponent(location.origin),"btn"))}
+ else{
+  const amt=el("input","","amt");amt.type="number";amt.min="0.001";amt.step="0.01";amt.value="0.1";amt.setAttribute("aria-label","SOL");
+  const b=el("button",t.give);
+  b.onclick=async()=>{const v=Number(amt.value);if(!(v>0))return;b.disabled=true;out.textContent=t.sending;
+   try{const P=phantom(),S=window.solanaWeb3;await P.connect();
+    const tx=new S.Transaction().add(S.SystemProgram.transfer({fromPubkey:P.publicKey,toPubkey:new S.PublicKey(w.address),lamports:Math.round(v*1e9)}));
+    tx.feePayer=P.publicKey;tx.recentBlockhash=(await rpc("getLatestBlockhash",[])).value.blockhash;
+    const {signature}=await P.signAndSendTransaction(tx);
+    out.replaceChildren(link(t.sent,"https://solscan.io/tx/"+signature))}
+   catch(e){out.textContent=t.fail+e.message}
+   b.disabled=false};
+  box.append(amt,el("span","SOL "),b)}
+ box.append(out);card.append(box);
+}
+async function chain(card,w){
+ const t=T[lang],box=el("div","","box");card.append(box);
+ try{const bal=await rpc("getBalance",[w.address]),txs=await rpc("getSignaturesForAddress",[w.address,{limit:5}]);
+  box.append(el("strong",t.bal+(bal.value/1e9).toFixed(4)+" SOL"),el("p",t.recent,"note"));
+  for(const x of txs){const row=el("div","","note");row.append(link((x.blockTime?new Date(x.blockTime*1000).toLocaleString(lang)+"  ":"")+x.signature.slice(0,10)+"...","https://solscan.io/tx/"+x.signature));box.append(row)}}
+ catch(e){box.append(el("p",t.nodata,"note"))}
+}
+const draft={title:"",story:"",wallet:"",link:""};
+function form(){
+ const t=T[lang],f=document.getElementById("form");f.replaceChildren(el("h2",t.create));
+ const inputs={};
+ for(const [k,label,tag] of [["title",t.ftitle,"input"],["story",t.fstory,"textarea"],["wallet",t.fwallet,"input"],["link",t.flink,"input"]]){
+  const i=el(tag);i.placeholder=label;i.setAttribute("aria-label",label);i.value=draft[k];if(tag==="textarea")i.rows=4;i.oninput=()=>draft[k]=i.value;inputs[k]=i;f.append(i)}
+ const msg=el("p","","note");
+ if(phantom()){const u=el("button",t.use,"ghost");u.onclick=async()=>{try{await phantom().connect();inputs.wallet.value=draft.wallet=phantom().publicKey.toString()}catch(e){msg.textContent=e.message}};f.append(u)}
+ const s=el("button",t.publish);
+ s.onclick=()=>{if(!draft.title||!draft.story||!draft.wallet){msg.textContent=t.need;return}
+  const q=new URLSearchParams({template:"campaign.yml",title:"Campaign: "+draft.title,"campaign-title":draft.title,story:draft.story,wallet:draft.wallet,link:draft.link});
+  window.open("https://github.com/FundZero/fundzero.github.io/issues/new?"+q,"_blank","noopener")};
+ f.append(s,msg,el("p",t.fnote,"note"));
+}
 function render(){
+ form();
  const t=T[lang];document.documentElement.lang=lang;
  document.getElementById("lang").textContent=t.other;
  document.getElementById("sub").textContent=t.sub;
  document.getElementById("rules").textContent=t.rules;
- document.getElementById("create").textContent=t.create;
  const list=document.getElementById("list");list.replaceChildren();
  for(const p of projects){
   const card=el("article");const n=p.date?Math.round((new Date(p.date+"T00:00")-new Date().setHours(0,0,0,0))/864e5):-1;
@@ -60,6 +105,7 @@ function render(){
    const b=el("button",t.copy);b.onclick=()=>navigator.clipboard.writeText(w.address).then(()=>b.textContent=t.copied);
    card.append(b);
    if(EXPLORER[w.network])card.append(link(t.history,EXPLORER[w.network](w.address),"btn ghost"));
+   if(w.network==="Solana"){donate(card,w);chain(card,w)}
   }
   if(p.link)card.append(link(t.more,p.link,"btn ghost"));
   const msg=encodeURIComponent(p.title[lang]+" https://fundzero.github.io/");

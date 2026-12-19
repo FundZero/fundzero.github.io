@@ -3,13 +3,17 @@ description: Ask to list your fundraiser (0% platform fee). This form is public.
 title: "Campaign: "
 body:
   - type: input
+    id: campaign-title
     attributes: {label: Title}
     validations: {required: true}
   - type: textarea
+    id: story
     attributes: {label: Story, description: "What happened, what you need and by when. Do not include private documents."}
     validations: {required: true}
   - type: input
+    id: wallet
     attributes: {label: Public wallet address, description: "Never share a private key or seed phrase."}
     validations: {required: true}
   - type: input
+    id: link
     attributes: {label: Link (proof or other fundraiser)}
