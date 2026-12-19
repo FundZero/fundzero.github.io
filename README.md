@@ -13,4 +13,4 @@ To list a project, open a "New campaign" issue, or a pull request that adds an e
 }
 ```
 
-Every entry is reviewed before it is merged. Never share a private key or seed phrase.
+Listing costs 0.0001 SOL (spam filter, non-refundable). Donations have no platform fee. Every entry is reviewed before it is merged. Never share a private key or seed phrase.

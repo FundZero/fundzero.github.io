@@ -17,3 +17,7 @@ body:
   - type: input
     id: link
     attributes: {label: Link (proof or other fundraiser)}
+  - type: input
+    id: payment
+    attributes: {label: Payment signature, description: "Transaction signature of the 0.0001 SOL listing fee."}
+    validations: {required: true}
