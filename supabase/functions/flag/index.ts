@@ -1,7 +1,7 @@
 import bs58 from "npm:bs58@6.0.0";
 
 const MINT = "9rvWtNbpcBhdx3pEM9apkhQKYba7A7D1brwbAKBCpump";
-const MIN_USD = 1.2;
+const MIN_USD = 1;
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "apikey, content-type",
@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
     const sig = Uint8Array.from(atob(signature), (c) => c.charCodeAt(0));
     if (!(await crypto.subtle.verify("Ed25519", key, sig, message))) return reply(401, { message: "Bad signature" });
     if ((await holdingUsd(wallet)) < MIN_USD) {
-      return reply(403, { message: "You need at least 1.20 USD of $SURGERY in this wallet to flag" });
+      return reply(403, { message: "You need at least 1 USD of $SURGERY in this wallet to flag" });
     }
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const saved = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/flags", {
