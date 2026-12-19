@@ -22,3 +22,17 @@ create policy "anyone can upload a photo" on storage.objects for insert to anon
 create policy "photos of approved campaigns" on storage.objects for select to anon
   using (bucket_id = 'photos' and exists (
     select 1 from public.campaigns c where c.photo = storage.objects.name and c.approved));
+
+alter table public.campaigns add column needed_by date;
+alter table public.campaigns add column rejected boolean not null default false;
+grant insert (needed_by) on public.campaigns to anon;
+create function public.board_stats() returns json language sql stable security definer set search_path = '' as $$
+  select json_build_object(
+    'published', count(*) filter (where approved and not rejected),
+    'pending',   count(*) filter (where not approved and not rejected),
+    'rejected',  count(*) filter (where rejected))
+  from public.campaigns
+$$;
+revoke all on function public.board_stats() from public;
+grant execute on function public.board_stats() to anon;
+alter policy "only approved are visible" on public.campaigns using (approved and not rejected);
