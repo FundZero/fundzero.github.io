@@ -11,211 +11,264 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://fundzero.github.io/media/en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2334d683' stroke-width='5'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--g:#34d683;--line:#232c3a}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1100px 560px at 50% -120px,#153a30 0,transparent 70%),#0b0f15;color:#f1f4f8;font:16px/1.6 system-ui,sans-serif}
-main{max-width:1040px;margin:0 auto;padding:22px 20px 64px}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:1.35rem}.logo b{color:var(--g)}
-.hero{text-align:center;padding:52px 0 34px}
-h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--g),#7ae7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root{color-scheme:dark;--g:#34d683;--c:#7ae7ff;--line:#232c3a;--dim:#9aa6b6;--well:#0a0e14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0b0f15;color:#f1f4f8;font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 15% -10%,#16453366,transparent 65%),radial-gradient(800px 500px at 95% 10%,#123a5a55,transparent 65%),linear-gradient(#ffffff07 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/44px 100%}
+main{max-width:1040px;margin:0 auto;padding:0 20px 140px}
+header{position:sticky;top:0;z-index:5;background:#0b0f15cc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header div{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;margin-right:auto;color:#fff;text-decoration:none}.logo b{color:var(--g)}
+nav{display:flex;gap:16px;align-items:center}nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:.92rem}nav a:hover{color:#fff}
+nav a.cta{background:var(--g);color:#05210f;padding:7px 14px;border-radius:20px}
+section,article{scroll-margin-top:80px}
+.hero{text-align:center;padding:56px 0 28px}
+h1{font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.06;margin:0 0 16px;letter-spacing:-.025em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:1.45rem;line-height:1.3;margin:0 0 10px}
-.sub,.note{color:#9aa6b6}.note{font-size:.86rem}.sub{font-size:1.1rem;max-width:560px;margin:0 auto}
-article{background:linear-gradient(180deg,#171e29,#121822);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:24px;box-shadow:0 24px 60px #0007}
-.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:30px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-video,img.photo{width:100%;border-radius:14px;background:#000;margin-bottom:18px;display:block}
-img.photo{max-height:380px;object-fit:cover}
-button,a.btn{display:block;width:100%;text-align:center;background:var(--g);color:#05210f;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px;transition:transform .12s,filter .12s}
-button:hover,a.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}button:disabled{opacity:.6}
-button.ghost,a.ghost{background:transparent;color:#f1f4f8;border:1px solid #38445a}
-header button{width:auto;margin:0;padding:8px 16px}
-code{display:block;background:#0a0e14;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px;word-break:break-all;font-size:.82rem}
-.bar{height:14px;background:#0a0e14;border-radius:9px;overflow:hidden;margin:6px 0 8px}.bar i{display:block;height:100%;min-width:14px;background:linear-gradient(90deg,var(--g),#7ae7ff)}
+.sub,.note{color:var(--dim)}.note{font-size:.86rem}.sub{font-size:1.12rem;max-width:560px;margin:0 auto}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:#111722cc;border-radius:20px;padding:5px 14px;font-size:.86rem;color:#c3ccd9}
+article{background:linear-gradient(180deg,#171e29f2,#121822f2);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:24px;box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff12}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px}
+video,img.photo{width:100%;border-radius:14px;background:#000;margin-bottom:18px;display:block;box-shadow:0 12px 30px #0009}
+video{max-height:520px}img.photo{max-height:380px;object-fit:cover}
+.story{white-space:pre-line;max-height:11em;overflow:hidden}.story.cut{-webkit-mask-image:linear-gradient(#000 60%,transparent)}.story.open{max-height:none;-webkit-mask-image:none}
+button,a.btn{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#46e592,#2cc574);color:#05210f;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px;box-shadow:0 6px 18px #34d68330;transition:transform .12s,filter .12s}
+button:hover,a.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}button:disabled{opacity:.6;cursor:default}
+button.ghost,a.ghost{background:#ffffff08;color:#f1f4f8;border:1px solid #38445a;box-shadow:none}
+button.text{width:auto;background:none;box-shadow:none;color:#73e0a9;padding:4px 0;margin:0}
+#ad{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0b0f15f2;border-top:1px solid var(--line);padding:2px 0 env(safe-area-inset-bottom)}
+#ad p{margin:0;text-align:center;font-size:.68rem;color:var(--dim)}#ad iframe{display:block;border:0;width:100%;max-width:1040px;height:70px;margin:auto;overflow:hidden}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+code{display:block;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px;word-break:break-all;font-size:.82rem}
+.bar{height:14px;background:var(--well);border-radius:9px;overflow:hidden;margin:6px 0 8px}.bar i{display:block;height:100%;min-width:14px;background:linear-gradient(90deg,var(--g),var(--c))}
 .tag{display:inline-block;background:#3a2a10;color:#ffc966;border-radius:20px;padding:4px 14px;font-size:.86rem;font-weight:700;margin-bottom:12px}
 .amount{font-size:2.6rem;font-weight:800;line-height:1.3}
-input,textarea{width:100%;background:#0a0e14;color:#f1f4f8;border:1px solid #38445a;border-radius:11px;padding:12px;font:inherit;margin-top:10px}
+input,textarea{width:100%;background:var(--well);color:#f1f4f8;border:1px solid #38445a;border-radius:11px;padding:12px;font:inherit;margin-top:10px}
+.amts{display:flex;gap:8px;margin-top:4px}.amts button{margin:0;padding:8px 0}.amts button.on{border-color:var(--g);color:var(--g)}
 input.amt{width:110px;margin-right:8px}
 a{color:#73e0a9}.box{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.history{max-height:250px;overflow-y:auto;overscroll-behavior:contain;background:var(--well);border:1px solid var(--line);border-radius:12px;margin-top:8px;scrollbar-width:thin}
+.history a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.84rem;text-decoration:none}
+.history a:hover{background:#ffffff0a}.history span{color:var(--dim)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-@media(max-width:720px){.steps{grid-template-columns:1fr}}
-.steps div{border:1px solid var(--line);border-radius:18px;padding:20px;background:#111722}
+.steps div{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(160deg,#16202c,#101620)}
 .steps span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:#05210f;font-weight:800;margin-bottom:10px}
-.steps p{margin:4px 0 0;color:#9aa6b6;font-size:.92rem}
- .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.stats div{background:#0a0e14;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;color:#9aa6b6}.stats b{display:block;font-size:2rem;color:#f1f4f8}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:#9aa6b6;font-weight:600}
-li{margin:6px 0;color:#c3ccd9}
-#form{max-width:680px;margin:28px auto 0}
+.steps p{margin:4px 0 0;color:var(--dim);font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.stats div{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;color:var(--dim);font-size:.86rem}.stats b{display:block;font-size:2rem;color:#f1f4f8}
+.scroll{overflow:auto;max-height:420px}table{width:100%;min-width:640px;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600;position:sticky;top:0;background:#151c27}
+ul li{margin:6px 0;color:#c3ccd9}
+#form{max-width:680px;margin:28px auto 0}#form img{max-height:180px;border-radius:12px;margin-top:10px;display:block}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.steps{grid-template-columns:1fr}article{padding:18px}nav a:not(.cta){display:none}.hero{padding-top:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<header><span class="logo">Fund<b>Zero</b></span></header>
-<section class="hero"><h1 id="h1"></h1><p class="sub" id="sub"></p></section>
+<header><div><a class="logo" href="#top">Fund<b>Zero</b></a><nav><a href="#list">Campaigns</a><a href="#board">Dashboard</a><a href="https://t.me/FundZeroCommunity" target="_blank" rel="noopener">Telegram</a><a class="cta" href="#form">Start a campaign</a></nav></div></header>
+<main id="top">
+<section class="hero"><h1 id="h1"></h1><p class="sub" id="sub"></p><ul class="chips"><li>Money goes straight to the wallet</li><li>Balances read from Solana</li><li>No account needed</li></ul></section>
 <div id="list"></div>
+<button class="ghost" id="more" hidden>Show more campaigns</button>
 <div class="steps" id="steps"></div>
 <article id="board"></article>
-<p class="note" id="adlabel" style="margin:24px 0 4px;text-align:center"></p>
-<div style="width:100%;margin:auto;position:relative"><iframe data-aa="2466472" src="https://acceptable.a-ads.com/2466472/?size=Adaptive" title="Ad" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto"></iframe></div>
 <article id="form"></article>
 <p class="note" id="rules"></p>
 </main>
+<aside id="ad"><p id="adlabel"></p><iframe data-aa="2466472" src="https://acceptable.a-ads.com/2466472/?size=Adaptive" title="Ad" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></aside>
 <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.98.4/lib/index.iife.min.js" integrity="sha256-Cc2+qVGy7Q4RvL466x7p8DX5+1HtISrKZFR1roJojMM=" crossorigin="anonymous"></script>
 <script>
 const T={
- en:{other:"Español",flag:"Flag as spam",needPhantom:"Open this page with Phantom to flag.",flagNote:"Flagging requires at least 1 USD of $SURGERY. Signing is free and moves no money.",board:"Public dashboard",published:"Published",hidden:"Hidden by the community",cheer:"Support",unverified:"Not verified by FundZero. Check before donating.",rejected:"Rejected",order:"Order: most community support first, then closest deadline. Nobody can pay the site to appear higher.",cols:["Campaign","Time left","Wallet balance","Proof","Support","Spam flags"],history:"See wallet history",past:"Date passed",none:"No date",rulesTitle:"Same rules for everyone",
- list:["Publishing is free and instant. FundZero does not verify campaigns: check before you donate, crypto cannot be refunded.","Removed by the site: illegal content, someone else's story without consent, promises of profit, private documents, hateful content, or stories that cannot be checked.","Balances are read from the Solana blockchain. A balance is what the wallet holds now, not the total ever received.","Disclosure: the founder of FundZero also has a campaign here. It follows the same rules.","Anyone holding at least 1 USD of $SURGERY, the founder's token, can flag a campaign as spam. Three flags hide it, including the founder's. Support is one signature per wallet and moves no money. The token is volatile and you can lose what you pay for it."],needed:"Needed by",h1:["Help directly.","0% platform fee."],steps:[["Read the story","Video, documents and wallet movements are in plain sight."],["Donate","With Phantom in SOL, by card on GoFundMe, or just share."],["Or ask for help","Publish your campaign for free. No account needed."]],ad:"Advertising. FundZero does not endorse it.",photo:"Photo (optional)",uploading:"Sending...",received:"Published.",proof:"See link",fpay:"Payment transaction signature (0.0001 SOL)",pay:"Pay 0.0001 SOL with Phantom",paid:"Paid. Now send your campaign.",manual:"Listing costs 0.0001 SOL (spam filter). Send it to this address and paste the transaction signature above:",give:"Donate with Phantom",open:"Open in Phantom",sending:"Waiting for your wallet...",sent:"Sent. See transaction",fail:"Not sent: ",bal:"Current wallet balance: ",recent:"Latest movements",nodata:"Could not read the chain right now. Use the history link.",ftitle:"Title",fstory:"What happened, what you need and by when",fwallet:"Your public Solana address",flink:"Link (proof or other fundraiser)",use:"Use my Phantom address",publish:"Send my campaign",fnote:"Publishing is free and appears right away. The community can hide it. Do not upload private documents. Never share your seed phrase.",need:"Fill in title, story and address.",create:"Start your own campaign",days:n=>n>1?n+" days left":n===1?"1 day left":"Today",wa:"Share on WhatsApp",x:"Share on X",sub:"Crypto fundraising with 0% platform fee. Your donation goes straight to the person's wallet.",copy:"Copy address",copied:"Copied",history:"See wallet history",more:"Donate by card (GoFundMe)",soon:"Crypto address coming soon.",rules:"This site never holds funds and cannot refund them. Stories are written by each creator. Network fees apply. Check the address before sending."},
- es:{other:"English",flag:"Marcar como spam",needPhantom:"Abre la página con Phantom para marcar.",flagNote:"Requiere al menos 1 USD en $SURGERY. Firmar es gratis y no mueve dinero.",h1:["Ayuda directa.","0% de comisión."],steps:[["Lee la historia","Video, documentos y movimientos de la wallet, a la vista."],["Dona","Con Phantom en SOL, con tarjeta en GoFundMe, o comparte."],["O pide ayuda","Publica tu campaña gratis. Sin crear cuenta."]],ad:"Publicidad. FundZero no la avala.",photo:"Foto (opcional)",uploading:"Enviando...",received:"Recibida. Aparecerá cuando se revise.",proof:"Ver enlace",fpay:"Firma de la transacción de pago (0,0001 SOL)",pay:"Pagar 0,0001 SOL con Phantom",paid:"Pagado. Ahora envía tu campaña.",manual:"Publicar cuesta 0,0001 SOL (filtro contra spam). Envíalos a esta dirección y pega arriba la firma de la transacción:",give:"Donar con Phantom",open:"Abrir en Phantom",sending:"Esperando a tu wallet...",sent:"Enviado. Ver transacción",fail:"No se envió: ",bal:"Saldo actual de la wallet: ",recent:"Últimos movimientos",nodata:"No se pudo leer la red ahora. Usa el enlace de movimientos.",ftitle:"Título",fstory:"Qué pasó, qué necesitas y para cuándo",fwallet:"Tu dirección pública de Solana",flink:"Enlace (prueba u otra recaudación)",use:"Usar mi dirección de Phantom",publish:"Enviar mi campaña",fnote:"Publicar es gratis. Las campañas se revisan antes de aparecer y no todas se publican. No subas documentos privados. Nunca compartas tu frase semilla.",need:"Completa título, historia y dirección.",create:"Crea tu campaña",days:n=>n>1?"Faltan "+n+" días":n===1?"Falta 1 día":"Es hoy",wa:"Compartir en WhatsApp",x:"Compartir en X",sub:"Recaudación cripto con 0% de comisión de plataforma. Tu donación va directo a la wallet de la persona.",copy:"Copiar dirección",copied:"Copiada",history:"Ver movimientos de la wallet",more:"Donar con tarjeta (GoFundMe)",soon:"La dirección cripto estará pronto.",rules:"Este sitio nunca guarda fondos y no puede devolverlos. Cada creador escribe su historia. La red cobra su comisión. Revisa la dirección antes de enviar."}
+ en:{flag:"Flag as spam",needPhantom:"Open this page with Phantom to flag.",flagNote:"Flagging requires at least 1 USD of $SURGERY. Signing is free and moves no money.",board:"Public dashboard",published:"Published",hidden:"Hidden by the community",cheer:"Support",unverified:"Not verified by FundZero. Check before donating.",rejected:"Rejected",order:"Order: most community support first, then closest deadline. Nobody can pay the site to appear higher.",cols:["Campaign","Time left","Wallet balance","Proof","Support","Spam flags"],history:"See wallet history",past:"Date passed",none:"No date",rulesTitle:"Same rules for everyone",
+ list:["Publishing is free and instant. FundZero does not verify campaigns: check before you donate, crypto cannot be refunded.","Removed by the site: illegal content, someone else's story without consent, promises of profit, private documents, hateful content, or stories that cannot be checked.","Balances are read from the Solana blockchain. A balance is what the wallet holds now, not the total ever received.","Disclosure: the founder of FundZero also has a campaign here. It follows the same rules.","Anyone holding at least 1 USD of $SURGERY, the founder's token, can flag a campaign as spam. Three flags hide it, including the founder's. Support is one signature per wallet and moves no money. The token is volatile and you can lose what you pay for it."],needed:"Needed by",h1:["Help directly.","0% platform fee."],steps:[["Read the story","Video, documents and wallet movements are in plain sight."],["Donate","With Phantom in SOL, by card on GoFundMe, or just share."],["Or ask for help","Publish your campaign for free. No account needed."]],ad:"Advertising. FundZero does not endorse it.",photo:"Photo (optional)",uploading:"Sending...",received:"Published.",proof:"See link",fpay:"Payment transaction signature (0.0001 SOL)",pay:"Pay 0.0001 SOL with Phantom",paid:"Paid. Now send your campaign.",manual:"Listing costs 0.0001 SOL (spam filter). Send it to this address and paste the transaction signature above:",give:"Donate with Phantom",open:"Open in Phantom",sending:"Waiting for your wallet...",sent:"Sent. See transaction",fail:"Not sent: ",bal:"Current wallet balance: ",recent:"Latest movements",nodata:"Could not read the chain right now. Use the history link.",ftitle:"Title",fstory:"What happened, what you need and by when",fwallet:"Your public Solana address",flink:"Link (proof or other fundraiser)",use:"Use my Phantom address",publish:"Send my campaign",fnote:"Publishing is free and appears right away. The community can hide it. Do not upload private documents. Never share your seed phrase.",need:"Fill in title, story and address.",create:"Start your own campaign",days:n=>n>1?n+" days left":n===1?"1 day left":"Today",wa:"Share on WhatsApp",x:"Share on X",sub:"Crypto fundraising with 0% platform fee. Your donation goes straight to the person's wallet.",copy:"Copy address",copied:"Copied",history:"See wallet history",more:"Donate by card (GoFundMe)",soon:"Crypto address coming soon.",rules:"This site never holds funds and cannot refund them. Stories are written by each creator. Network fees apply. Check the address before sending."}
 };
-const EXPLORER={Solana:a=>"https://solscan.io/account/"+a,Ethereum:a=>"https://etherscan.io/address/"+a,Bitcoin:a=>"https://mempool.space/address/"+a};
-let lang="en",projects=[];
+const t=T.en,lang="en",PAGE=10,HIDE_AT=3,HISTORY=20;
+const DB="https://dljdnnanbxqomqpohbur.supabase.co",KEY="sb_publishable_rpxKmNxUDvGIeWyGI-liJQ_XK429V4c",RPC="https://solana-rpc.publicnode.com";
+const $=id=>document.getElementById(id);
+let projects=[],stats=null,flags={},cheers={},shown=PAGE;
+const posts=new Map();
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
-function link(text,url,cls){const a=el("a",text,cls);if(/^https:\/\//.test(url))a.href=url;a.target="_blank";a.rel="noopener";return a}
-const DB="https://dljdnnanbxqomqpohbur.supabase.co",KEY="sb_publishable_rpxKmNxUDvGIeWyGI-liJQ_XK429V4c";
+function link(text,url,cls){const a=el("a",text,cls);if(/^https:\/\//.test(url))a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
 async function db(path,opt={}){const r=await fetch(DB+path,{...opt,headers:{apikey:KEY,...opt.headers}});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}return r}
-const photos={};
-function photo(card,name){const img=el("img","","photo");img.alt="";card.append(img);
- photos[name]??=db("/storage/v1/object/authenticated/photos/"+name).then(r=>r.blob()).then(URL.createObjectURL);
- photos[name].then(u=>img.src=u).catch(()=>img.remove())}
-async function shrink(file){const bmp=await createImageBitmap(file),k=Math.min(1,1280/Math.max(bmp.width,bmp.height)),c=el("canvas");
- c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
- return new Promise(res=>c.toBlob(res,"image/jpeg",.85))}
-async function submit(){
- let name=null;
- if(draft.photo){name=crypto.randomUUID()+".jpg";await db("/storage/v1/object/photos/"+name,{method:"POST",headers:{"Content-Type":"image/jpeg"},body:await shrink(draft.photo)})}
- await db("/rest/v1/campaigns",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-  body:JSON.stringify({title:draft.title.trim(),story:draft.story.trim(),wallet:draft.wallet.trim(),link:draft.link.trim()||null,photo:name,needed_by:draft.date||null})});
-}
-const RPC="https://solana-rpc.publicnode.com";
-const getPhantom=()=>window.phantom?.solana||(window.solana?.isPhantom?window.solana:null);
+const call=(fn)=>db("/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(r=>r.json());
 async function rpc(method,params){const r=await fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result}
+const getPhantom=()=>window.phantom?.solana||(window.solana?.isPhantom?window.solana:null);
+const solWallet=p=>p.wallets.find(w=>w.network==="Solana");
+const flagKey=p=>p.listed?"db:"+p.id:"founder";
+const days=p=>p.date?Math.round((new Date(p.date+"T00:00")-new Date().setHours(0,0,0,0))/864e5):null;
+const urgency=p=>{const n=days(p);return n===null?1e5:n<0?2e5:n};
+const EXPLORER=a=>"https://solscan.io/account/"+a;
+
 async function sendSol(to,sol){
  const P=getPhantom(),S=window.solanaWeb3;await P.connect();
  const tx=new S.Transaction().add(S.SystemProgram.transfer({fromPubkey:P.publicKey,toPubkey:new S.PublicKey(to),lamports:Math.round(sol*1e9)}));
  tx.feePayer=P.publicKey;tx.recentBlockhash=(await rpc("getLatestBlockhash",[])).value.blockhash;
  return (await P.signAndSendTransaction(tx)).signature;
 }
-function donate(card,w){
- const t=T[lang],box=el("div","","box"),out=el("p","","note");
- if(!getPhantom()){box.append(link(t.open,"https://phantom.app/ul/browse/"+encodeURIComponent(location.href)+"?ref="+encodeURIComponent(location.origin),"btn"))}
- else{
-  const amt=el("input","","amt");amt.type="number";amt.min="0.001";amt.step="0.01";amt.value="0.1";amt.setAttribute("aria-label","SOL");
-  const b=el("button",t.give);
-  b.onclick=async()=>{const v=Number(amt.value);if(!(v>0))return;b.disabled=true;out.textContent=t.sending;
-   try{const signature=await sendSol(w.address,v);
-    out.replaceChildren(link(t.sent,"https://solscan.io/tx/"+signature))}
-   catch(e){out.textContent=t.fail+e.message}
-   b.disabled=false};
-  box.append(amt,el("span","SOL "),b)}
- box.append(out);card.append(box);
-}
-async function chain(card,w){
- const t=T[lang],box=el("div","","box");card.append(box);
- try{const bal=await rpc("getBalance",[w.address]),txs=await rpc("getSignaturesForAddress",[w.address,{limit:5}]);
-  box.append(el("strong",t.bal+(bal.value/1e9).toFixed(4)+" SOL"),el("p",t.recent,"note"));
-  for(const x of txs){const row=el("div","","note");row.append(link((x.blockTime?new Date(x.blockTime*1000).toLocaleString(lang)+"  ":"")+x.signature.slice(0,10)+"...","https://solscan.io/tx/"+x.signature));box.append(row)}}
- catch(e){box.append(el("p",t.nodata,"note"))}
-}
-const days=p=>p.date?Math.round((new Date(p.date+"T00:00")-new Date().setHours(0,0,0,0))/864e5):null;
-const urgency=p=>{const n=days(p);return n===null?1e5:n<0?2e5:n};
-let stats=null,flags={},cheers={};
-const HIDE_AT=3;
 async function signed(action,label,k){const P=getPhantom();await P.connect();
  const {signature}=await P.signMessage(new TextEncoder().encode(label+"\ncampaign: "+k),"utf8");
  await db("/functions/v1/flag",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,campaign:k,wallet:P.publicKey.toString(),signature:btoa(String.fromCharCode(...signature))})})}
-const flagKey=p=>p.listed?"db:"+p.id:"founder";
-function flagger(card,p){
- const t=T[lang],k=flagKey(p),box=el("div","","box"),msg=el("p","","note");
- const b=el("button",t.flag+" ("+(flags[k]||0)+")","ghost");
- b.onclick=async()=>{const P=getPhantom();if(!P){msg.textContent=t.needPhantom;return}b.disabled=true;msg.textContent=t.sending;
-  try{await signed("flag","FundZero spam flag",k);
-   await loadBoard()}
-  catch(e){msg.textContent=t.fail+e.message;b.disabled=false}};
- const c=el("button",t.cheer+" ("+(cheers[k]||0)+")");
- c.onclick=async()=>{if(!getPhantom()){msg.textContent=t.needPhantom;return}c.disabled=true;msg.textContent=t.sending;
-  try{await signed("cheer","FundZero support",k);await loadBoard()}catch(e){msg.textContent=t.fail+e.message;c.disabled=false}};
- box.append(c,b,el("p",t.flagNote,"note"),msg);card.append(box);
+
+function donate(card,w,done){
+ const box=el("div","","box"),out=el("p","","note");out.setAttribute("aria-live","polite");
+ if(!getPhantom())box.append(link(t.open,"https://phantom.app/ul/browse/"+encodeURIComponent(location.href)+"?ref="+encodeURIComponent(location.origin),"btn"));
+ else{
+  const quick=el("div","","amts"),amt=el("input","","amt"),b=el("button",t.give);
+  amt.type="number";amt.min="0.001";amt.step="0.01";amt.value="0.1";amt.setAttribute("aria-label","Amount in SOL");
+  const mark=()=>[...quick.children].forEach(c=>c.classList.toggle("on",c.dataset.v===amt.value));
+  for(const v of ["0.05","0.1","0.5","1"]){const c=el("button",v+" SOL","ghost");c.dataset.v=v;c.onclick=()=>{amt.value=v;mark()};quick.append(c)}
+  amt.oninput=mark;mark();
+  b.onclick=async()=>{const v=Number(amt.value);if(!(v>0))return;b.disabled=true;out.textContent=t.sending;
+   try{const s=await sendSol(w.address,v);out.replaceChildren(link(t.sent,"https://solscan.io/tx/"+s));setTimeout(done,8000)}
+   catch(e){out.textContent=t.fail+e.message}
+   b.disabled=false};
+  box.append(quick,amt,el("span","SOL"),b)}
+ box.append(out);card.append(box);
 }
-async function loadBoard(){
- await Promise.all(projects.map(async p=>{const w=p.wallets.find(w=>w.network==="Solana");if(w)try{p.balance=(await rpc("getBalance",[w.address])).value/1e9}catch(e){}}));
- try{stats=await (await db("/rest/v1/rpc/board_stats",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})).json()}catch(e){}
- try{flags=await (await db("/rest/v1/rpc/flag_counts",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})).json()}catch(e){}
- try{cheers=await (await db("/rest/v1/rpc/cheer_counts",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})).json()}catch(e){}
- projects=projects.filter(p=>(flags[flagKey(p)]||0)<HIDE_AT);
- projects.sort((a,b)=>(cheers[flagKey(b)]||0)-(cheers[flagKey(a)]||0)||urgency(a)-urgency(b)||(a.balance??1e9)-(b.balance??1e9));render();
+
+function movements(card,w){
+ const box=el("div","","box"),bal=el("strong",t.bal+"..."),note=el("p",t.recent,"note"),list=el("div","","history"),more=el("button","Load older movements","text");
+ more.hidden=true;box.append(bal,note,list,more);card.append(box);
+ let last;
+ const page=async before=>{
+  const txs=await rpc("getSignaturesForAddress",[w.address,{limit:HISTORY,...(before&&{before})}]);
+  for(const x of txs){const a=link("","https://solscan.io/tx/"+x.signature);a.append(el("b",x.signature.slice(0,8)+"..."+(x.err?" (failed)":"")),el("span",x.blockTime?new Date(x.blockTime*1000).toLocaleString(lang,{dateStyle:"medium",timeStyle:"short"}):""));list.append(a)}
+  last=txs.at(-1)?.signature;more.hidden=txs.length<HISTORY;
+  if(!list.children.length)list.append(el("p","No movements yet.","note"));
+ };
+ more.onclick=()=>{more.disabled=true;page(last).catch(()=>note.textContent=t.nodata).finally(()=>more.disabled=false)};
+ const load=async()=>{try{bal.textContent=t.bal+((await rpc("getBalance",[w.address])).value/1e9).toFixed(4)+" SOL";list.replaceChildren();await page();note.textContent=t.recent}
+  catch(e){note.textContent=t.nodata}};
+ const seen=new IntersectionObserver(([e])=>{if(e.isIntersecting){seen.disconnect();load()}},{rootMargin:"300px"});seen.observe(box);
+ return load;
 }
-function board(){
- const t=T[lang],box=document.getElementById("board"),top=el("div","","stats");box.replaceChildren(el("h2",t.board),top);
- const mine=projects.filter(p=>!p.listed).length;
- for(const [k,v] of [["published",stats?stats.published+mine:projects.length],["hidden",stats?.hidden??"-"],["rejected",stats?.rejected??"-"]]){const d=el("div");d.append(el("b",String(v)),el("span",t[k]));top.append(d)}
- const wrap=el("div","","scroll"),table=el("table"),head=el("tr");for(const c of t.cols)head.append(el("th",c));table.append(head);
- for(const p of projects){const row=el("tr"),n=days(p),w=p.wallets.find(w=>w.network==="Solana"),proof=el("td");
-  if(w)proof.append(link("Solscan",EXPLORER.Solana(w.address)));
-  row.append(el("td",p.title[lang]),el("td",n===null?t.none:n<0?t.past:t.days(n)),el("td",p.balance===undefined?"-":p.balance.toFixed(4)+" SOL"),proof,el("td",String(cheers[flagKey(p)]||0)),el("td",String(flags[flagKey(p)]||0)));table.append(row)}
- wrap.append(table);const ul=el("ul");for(const r of t.list)ul.append(el("li",r));
- box.append(wrap,el("p",t.order,"note"),el("h2",t.rulesTitle),ul);
+
+function build(p){
+ const post=el("article"),grid=el("div","","grid"),left=el("div"),card=el("div"),k=flagKey(p);grid.append(left,card);post.append(grid);
+ if(p.video){const v=el("video");v.src="media/"+lang+".mp4";v.poster="media/"+lang+".jpg";v.controls=v.loop=v.muted=v.autoplay=v.playsInline=true;v.preload="metadata";left.append(v)}
+ if(p.photo){const img=el("img","","photo");img.alt="";left.append(img);
+  db("/storage/v1/object/authenticated/photos/"+p.photo).then(r=>r.blob()).then(b=>img.src=URL.createObjectURL(b)).catch(()=>img.remove())}
+ if(p.listed)left.append(el("span",t.unverified,"tag"));
+ const story=el("p",p.story[lang],"story"),read=el("button","Read more","text");read.hidden=true;
+ read.onclick=()=>{read.textContent=story.classList.toggle("open")?"Show less":"Read more"};
+ left.append(el("h2",p.title[lang]),story,read);
+ requestAnimationFrame(()=>{if(story.scrollHeight>story.clientHeight+4){story.classList.add("cut");read.hidden=false}});
+ const n=days(p);if(n!==null&&n>=0)card.append(el("span",t.days(n),"tag"));
+ if(p.raised){const bar=el("div","","bar"),i=el("i"),m=p.raised[lang].match(/^(\S+ USD) ([^(]+)(\(.*\))?$/);i.style.width=Math.min(100,p.raisedPercent)+"%";bar.append(i);
+  if(m)card.append(el("div",m[1],"amount"),bar,el("div",m[2].trim()+" "+(m[3]||""),"note"));else card.append(el("div",p.raised[lang],"amount"),bar)}
+ if(p.link)card.append(link(p.listed?t.proof:t.more,p.link,"btn"));
+ const w=solWallet(p);let reload=()=>{};
+ if(w){
+  const gift=el("div");card.append(gift);
+  card.append(el("code",w.network+" ("+w.asset+"): "+w.address));
+  const pair=el("div","","pair"),copy=el("button",t.copy,"ghost");
+  copy.onclick=()=>navigator.clipboard.writeText(w.address).then(()=>{copy.textContent=t.copied;setTimeout(()=>copy.textContent=t.copy,2000)});
+  pair.append(copy,link("Solscan",EXPLORER(w.address),"btn ghost"));card.append(pair);
+  reload=movements(card,w);donate(gift,w,reload);
+ }
+ const msg=encodeURIComponent(p.title[lang]+" https://fundzero.github.io/"),share=el("div","","box pair");
+ share.append(link(t.wa,"https://wa.me/?text="+msg,"btn ghost"),link(t.x,"https://x.com/intent/post?text="+msg,"btn ghost"));card.append(share);
+ const box=el("div","","box"),pair=el("div","","pair"),out=el("p","","note"),cheer=el("button"),flag=el("button","","ghost");out.setAttribute("aria-live","polite");
+ const act=(b,action,label)=>b.onclick=async()=>{if(!getPhantom()){out.textContent=t.needPhantom;return}b.disabled=true;out.textContent=t.sending;
+  try{await signed(action,label,k);out.textContent="Done.";await refresh()}catch(e){out.textContent=t.fail+e.message}b.disabled=false};
+ act(cheer,"cheer","FundZero support");act(flag,"flag","FundZero spam flag");
+ pair.append(cheer,flag);box.append(pair,el("p",t.flagNote,"note"),out);card.append(box);
+ return {node:post,update(){cheer.textContent=t.cheer+" ("+(cheers[k]||0)+")";flag.textContent=t.flag+" ("+(flags[k]||0)+")"}};
 }
-const draft={title:"",story:"",wallet:"",link:"",photo:null,date:""};
-function form(){
- const t=T[lang],f=document.getElementById("form");f.replaceChildren(el("h2",t.create));
- const inputs={};
- for(const [k,label,tag] of [["title",t.ftitle,"input"],["story",t.fstory,"textarea"],["wallet",t.fwallet,"input"],["link",t.flink,"input"]]){
-  const i=el(tag);i.placeholder=label;i.setAttribute("aria-label",label);i.value=draft[k];if(tag==="textarea")i.rows=4;i.oninput=()=>draft[k]=i.value;inputs[k]=i;f.append(i)}
- const when=el("input");when.type="date";when.value=draft.date;when.setAttribute("aria-label",t.needed);when.oninput=()=>draft.date=when.value;f.append(el("p",t.needed,"note"),when);
- const msg=el("p","","note");
- if(getPhantom()){const u=el("button",t.use,"ghost");u.onclick=async()=>{try{await getPhantom().connect();inputs.wallet.value=draft.wallet=getPhantom().publicKey.toString()}catch(e){msg.textContent=e.message}};f.append(u)}
- const file=el("input");file.type="file";file.accept="image/*";file.hidden=true;
- const pick=el("button",draft.photo?draft.photo.name:"Choose a photo","ghost");pick.onclick=()=>file.click();
- file.onchange=()=>{draft.photo=file.files[0]||null;pick.textContent=draft.photo?draft.photo.name:"Choose a photo"};
- f.append(el("p",t.photo,"note"),pick,file);
- const s=el("button",t.publish);
- s.onclick=async()=>{if(!draft.title||!draft.story||!draft.wallet){msg.textContent=t.need;return}
-  s.disabled=true;msg.textContent=t.uploading;
-  try{await submit();Object.assign(draft,{title:"",story:"",wallet:"",link:"",photo:null,date:""});form();loadBoard();document.querySelector("#form").append(el("p",T[lang].received))}
-  catch(e){msg.textContent=t.fail+e.message;s.disabled=false}};
- f.append(s,msg,el("p",t.fnote,"note"));
+
+function visible(){
+ return projects.filter(p=>(flags[flagKey(p)]||0)<HIDE_AT)
+  .sort((a,b)=>(cheers[flagKey(b)]||0)-(cheers[flagKey(a)]||0)||urgency(a)-urgency(b)||(a.balance??1e9)-(b.balance??1e9));
 }
 function render(){
- board();form();
- const t=T[lang];document.documentElement.lang=lang;
- document.getElementById("sub").textContent=t.sub;
- document.getElementById("h1").replaceChildren(el("span",t.h1[0]+" "),el("br"),el("em",t.h1[1]));
- document.getElementById("steps").replaceChildren(...t.steps.map(([a,b],i)=>{const d=el("div");d.append(el("span",String(i+1)),el("br"),el("strong",a),el("p",b));return d}));
- document.getElementById("rules").textContent=t.rules;
- document.getElementById("adlabel").textContent=t.ad;
- const list=document.getElementById("list");list.replaceChildren();
- for(const p of projects){
-  const post=el("article"),grid=el("div","","grid"),left=el("div"),card=el("div");grid.append(left,card);post.append(grid);
-  const n=p.date?Math.round((new Date(p.date+"T00:00")-new Date().setHours(0,0,0,0))/864e5):-1;
-  if(p.video){const v=el("video");v.src="media/"+lang+".mp4";v.poster="media/"+lang+".jpg";v.controls=v.loop=v.muted=v.autoplay=v.playsInline=true;left.append(v)}
-  if(p.photo)photo(left,p.photo);
-  if(p.listed)left.append(el("span",t.unverified,"tag"));
-  left.append(el("h2",p.title[lang]),el("p",p.story[lang]));
-  if(n>=0)card.append(el("span",t.days(n),"tag"));
-  if(p.raised){const bar=el("div","","bar"),i=el("i");i.style.width=Math.min(100,p.raisedPercent)+"%";bar.append(i);const m=p.raised[lang].match(/^(\S+ USD) ([^(]+)(\(.*\))?$/);if(m)card.append(el("div",m[1],"amount"),bar,el("div",m[2].trim()+" "+(m[3]||""),"note"));else card.append(el("div",p.raised[lang],"amount"),bar)}
-  if(!p.wallets.length)card.append(el("p",t.soon,"note"));
-  if(p.link)card.append(link(p.listed?t.proof:t.more,p.link,"btn"));
-  for(const w of p.wallets){
-   if(w.network==="Solana")donate(card,w);
-   card.append(el("code",w.network+" ("+w.asset+"): "+w.address));
-   const c=el("button",t.copy,"ghost");c.onclick=()=>navigator.clipboard.writeText(w.address).then(()=>c.textContent=t.copied);
-   card.append(c);
-   if(EXPLORER[w.network])card.append(link(t.history,EXPLORER[w.network](w.address),"btn ghost"));
-   if(w.network==="Solana")chain(card,w);
-  }
-  const msg=encodeURIComponent(p.title[lang]+" https://fundzero.github.io/");
-  const share=el("div","","box");share.append(link(t.wa,"https://wa.me/?text="+msg,"btn"),link(t.x,"https://x.com/intent/post?text="+msg,"btn ghost"));
-  card.append(share);
-  flagger(card,p);
-  list.append(post);
- }
+ const list=$("list"),all=visible(),now=all.slice(0,shown).map(p=>{const k=flagKey(p);if(!posts.has(k))posts.set(k,build(p));const post=posts.get(k);post.update();return post.node});
+ for(const node of [...list.children])if(!now.includes(node))node.remove();
+ now.forEach((node,i)=>{if(list.children[i]!==node){list.insertBefore(node,list.children[i]||null);node.querySelector("video")?.play().catch(()=>{})}});
+ $("more").hidden=all.length<=shown;
+ board(all);
 }
-fetch("projects.json").then(r=>r.json()).then(d=>{projects=d;render();loadBoard();
- return db("/rest/v1/campaigns?select=id,title,story,wallet,link,photo,needed_by&order=created_at.desc").then(r=>r.json()).then(rows=>{
-  projects=d.concat(rows.map(c=>({title:{en:c.title,es:c.title},story:{en:c.story,es:c.story},wallets:[{network:"Solana",asset:"SOL",address:c.wallet}],link:c.link||"",photo:c.photo,listed:true,date:c.needed_by,id:c.id})));loadBoard()})});
+function board(all){
+ const box=$("board"),top=el("div","","stats"),mine=projects.filter(p=>!p.listed).length;
+ for(const [k,v] of [["published",stats?stats.published+mine:all.length],["hidden",stats?.hidden??"-"],["rejected",stats?.rejected??"-"]]){const d=el("div");d.append(el("b",String(v)),el("span",t[k]));top.append(d)}
+ const wrap=el("div","","scroll"),table=el("table"),head=el("tr");for(const c of t.cols)head.append(el("th",c));table.append(head);
+ for(const p of all){const row=el("tr"),n=days(p),w=solWallet(p),proof=el("td");
+  if(w)proof.append(link("Solscan",EXPLORER(w.address)));
+  row.append(el("td",p.title[lang]),el("td",n===null?t.none:n<0?t.past:t.days(n)),el("td",p.balance===undefined?"-":p.balance.toFixed(4)+" SOL"),proof,el("td",String(cheers[flagKey(p)]||0)),el("td",String(flags[flagKey(p)]||0)));table.append(row)}
+ wrap.append(table);const ul=el("ul");for(const r of t.list)ul.append(el("li",r));
+ box.replaceChildren(el("h2",t.board),top,wrap,el("p",t.order,"note"),el("h2",t.rulesTitle),ul);
+}
+
+async function refresh(){
+ const get=(f,old)=>call(f).catch(()=>old);
+ [stats,flags,cheers]=await Promise.all([get("board_stats",stats),get("flag_counts",flags),get("cheer_counts",cheers)]);
+ render();
+}
+async function balances(){
+ const list=projects.filter(solWallet);
+ for(let i=0;i<list.length;i+=100){
+  const chunk=list.slice(i,i+100);
+  try{const r=await rpc("getMultipleAccounts",[chunk.map(p=>solWallet(p).address),{encoding:"base64",dataSlice:{offset:0,length:0}}]);
+   chunk.forEach((p,j)=>p.balance=(r.value[j]?.lamports||0)/1e9)}catch(e){}
+ }
+ render();
+}
+async function listed(){
+ const rows=await (await db("/rest/v1/campaigns?select=id,title,story,wallet,link,photo,needed_by&order=created_at.desc")).json();
+ const fixed=projects.filter(p=>!p.listed);
+ projects=fixed.concat(rows.map(c=>({title:{en:c.title},story:{en:c.story},wallets:[{network:"Solana",asset:"SOL",address:c.wallet}],link:c.link||"",photo:c.photo,listed:true,date:c.needed_by,id:c.id})));
+}
+
+async function shrink(file){const bmp=await createImageBitmap(file),k=Math.min(1,1280/Math.max(bmp.width,bmp.height)),c=el("canvas");
+ c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+ return new Promise(res=>c.toBlob(res,"image/jpeg",.85))}
+function form(){
+ const f=$("form"),make=(label,tag,max)=>{const i=el(tag);i.placeholder=label;i.setAttribute("aria-label",label);if(max)i.maxLength=max;return i};
+ const title=make(t.ftitle+" (5 to 100 characters)","input",100),story=make(t.fstory+" (20 characters or more)","textarea",3000),wallet=make(t.fwallet,"input",44),url=make(t.flink+", https://","input",500),when=make(t.needed,"input"),count=el("p","0 / 3000","note");
+ story.rows=5;when.type="date";when.min=new Date().toLocaleDateString("sv");story.oninput=()=>count.textContent=story.value.length+" / 3000";
+ const msg=el("p","","note");msg.setAttribute("aria-live","polite");
+ f.replaceChildren(el("h2",t.create),title,story,count,wallet,url,el("p",t.needed,"note"),when);
+ if(getPhantom()){const u=el("button",t.use,"ghost");u.onclick=async()=>{try{await getPhantom().connect();wallet.value=getPhantom().publicKey.toString()}catch(e){msg.textContent=e.message}};wallet.after(u)}
+ const file=el("input"),pick=el("button","Choose a photo","ghost"),preview=el("img");file.type="file";file.accept="image/*";file.hidden=true;preview.alt="Selected photo";preview.hidden=true;
+ pick.onclick=()=>file.click();
+ file.onchange=()=>{const x=file.files[0];pick.textContent=x?x.name:"Choose a photo";preview.hidden=!x;if(x)preview.src=URL.createObjectURL(x)};
+ const send=el("button",t.publish);
+ send.onclick=async()=>{
+  const v={title:title.value.trim(),story:story.value.trim(),wallet:wallet.value.trim(),link:url.value.trim()};
+  let bad="";
+  if(v.title.length<5)bad="The title needs at least 5 characters.";
+  else if(v.story.length<20)bad="The story needs at least 20 characters.";
+  else if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v.wallet))bad="That is not a Solana address. Never paste a seed phrase or private key.";
+  else if(v.link&&!v.link.startsWith("https://"))bad="The link must start with https://";
+  if(bad){msg.textContent=bad;return}
+  send.disabled=true;msg.textContent=t.uploading;
+  try{
+   let name=null;
+   if(file.files[0]){name=crypto.randomUUID()+".jpg";await db("/storage/v1/object/photos/"+name,{method:"POST",headers:{"Content-Type":"image/jpeg"},body:await shrink(file.files[0])})}
+   await db("/rest/v1/campaigns",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({...v,link:v.link||null,photo:name,needed_by:when.value||null})});
+   form();$("form").append(el("p",t.received));
+   await listed();await balances();await refresh();
+  }catch(e){msg.textContent=t.fail+e.message;send.disabled=false}};
+ f.append(el("p",t.photo,"note"),pick,preview,file,send,msg,el("p",t.fnote,"note"));
+}
+
+$("sub").textContent=t.sub;
+$("h1").replaceChildren(el("span",t.h1[0]+" "),el("br"),el("em",t.h1[1]));
+$("steps").replaceChildren(...t.steps.map(([a,b],i)=>{const d=el("div");d.append(el("span",String(i+1)),el("br"),el("strong",a),el("p",b));return d}));
+$("rules").textContent=t.rules;$("adlabel").textContent=t.ad;
+$("more").onclick=()=>{shown+=PAGE;render()};
+form();
+(async()=>{
+ try{projects=await (await fetch("projects.json")).json()}catch(e){$("list").append(el("p","Could not load campaigns. Reload the page.","note"));return}
+ render();
+ await listed().catch(()=>{});
+ await Promise.all([balances(),refresh()]);
+})();
 </script>
 </body>
 </html>
