@@ -39,3 +39,19 @@ alter policy "only approved are visible" on public.campaigns using (approved and
 
 -- listing is free
 alter table public.campaigns alter column payment drop not null;
+
+-- community spam flags (see supabase/functions/flag)
+create table public.flags (
+  campaign text not null,
+  wallet text not null,
+  created_at timestamptz not null default now(),
+  primary key (campaign, wallet)
+);
+alter table public.flags enable row level security;
+grant select, insert on public.flags to service_role;
+create function public.flag_counts() returns json language sql stable security definer set search_path = '' as $$
+  select coalesce(json_object_agg(campaign, n), '{}'::json)
+  from (select campaign, count(*) n from public.flags group by campaign) c
+$$;
+revoke all on function public.flag_counts() from public;
+grant execute on function public.flag_counts() to anon;
